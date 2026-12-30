@@ -36,3 +36,18 @@ The October notebook did everything in one place. The code now lives in a packag
 The tests check the maths (a view equal to what the model already implies changes nothing, τ cancels under the paper's confidence rule, the item 6 update equals the direct two-view answer, every constrained portfolio binds its constraints), the digitizer (known bars within half a point, and the committed values re-measured from the PDF when it is present), and the backtest (the momentum ranking skips the latest month, and changing returns after a month cannot change any earlier portfolio).
 
 One thing I had to get right in model.py: when the weights are optimised against Σ plus the posterior uncertainty M, the portfolio with no views is not the market but the market divided by 1 + τ. Measuring the view weights from the market instead gives a deviation that is not a combination of the views at all, and a misleading Chart 4 comparison.
+
+## 4. The full run
+
+All 18 claims about the paper hold. The 1999 example comes back completely:
+
+- Table 1 to its printed decimal, the three quoted Chart 1A weights within 0.04 of a point, and 181 measured bars from all twelve charts within each chart's tolerance. The largest tolerance, Chart 1A's, is 1.3 points because that chart spans 225 points of weight; most are below 0.4.
+- The unconstrained deviation is a combination of the view portfolios to about 1e-15, the item 5 formula and the item 6 update give the same view weights, and item 7 holds in every cell of the grid: the weight on a view rises with q at every confidence and its size rises with confidence at every q.
+- Chart 1B and 1C fit the text's three rules with a 4% Germany spread, and only with 4%. With the 5% the text states, France's weight would be -50% instead of the -33% the chart shows.
+- Chart 4 fits weights optimised against Σ within 0.0005 and misses Σ + M by 0.017.
+
+The backtest, now to November 2026 (308 months), tells the October story with one change. Market cap earned a Sharpe ratio of 0.50, BL + momentum 0.38 and naive mean-variance 0.52, and the momentum view again had no edge (t = -0.12). The new test says BL + momentum's shortfall against market cap is significant (p = 0.03), so the registered claim that it is not, e2, fails. October called the difference "trailing" without a test.
+
+The other two blind extensions both helped. The Ledoit-Wolf covariance raised the BL Sharpe ratio by 0.049, just inside the 0.05 I registered. Estimating q from the view's own past returns raised it to 0.54, above the fixed 5% (claim e6 holds). That comes from the view getting smaller as momentum stopped paying: the estimated q fell from 14.6% at its highest to 1.5% at the end, and never went negative. Against market cap the difference is not significant (p = 0.43).
+
+The long-only constraint matters a lot in practice. Unconstrained, the monthly tilt is exactly the view portfolio, as the paper says. Long-only, the view portfolio explains on average 43% of the tilt, and in 2015-2020 about 15%.
