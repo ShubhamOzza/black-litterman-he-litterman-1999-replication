@@ -53,7 +53,7 @@ if __name__ == "__main__":
             "title": "Is a Black-Litterman Portfolio Just the Market Plus Your Views? Replicating He & Litterman (1999)",
             "desc": render_text(DESC, ctx),
             "stack": ["Python", "NumPy", "SciPy", "PyMuPDF", "Black-Litterman"],
-            "page": "projects/black-litterman-he-litterman-1999-replication.html",
+            "page": "projects/black-litterman-he-litterman-1999.html",
             "thumb": thumb(ctx["results"])}
     out = ROOT / "reports" / "card.json"
     out.write_text(json.dumps(card, indent=1, ensure_ascii=False), encoding="utf-8")
