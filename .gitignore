@@ -1,10 +1,17 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.pytest_cache/
 .DS_Store
+~$*
 
 # local only, not part of the repo
 _archive_old_version/
 *_Tutor_Notes*
-~$*
+BL_Tutor_Notes/
 LinkedIn_*
+paper/*.pdf
+paper/*.txt
+
+# Yahoo, FRED and World Bank files are downloaded by src/hl99/data.py, not redistributed
+data/

@@ -1,0 +1,311 @@
+{
+ "_about": "Bar heights measured from the vector drawings of the paper's charts by tools/digitize_charts.py. Values are fractions (0.05 = 5%); Chart 4 values are the view weights lambda. axis_fit_max_error is the largest gap between a tick label and the fitted axis line, a floor on the precision of the reading.",
+ "source": "He and Litterman (1999), PDF pages 3-13 (pages are the printed page numbers)",
+ "chart1a": {
+  "page": 3,
+  "axis_fit_max_error": 0.00134,
+  "values": {
+   "equal_returns": {
+    "AUL": 0.71501,
+    "CAN": 0.1557,
+    "FRA": -0.01442,
+    "GER": -0.33177,
+    "JAP": 0.28192,
+    "UKG": 0.33977,
+    "USA": 0.37487
+   },
+   "shifted_for_europe": {
+    "AUL": 0.67292,
+    "CAN": 0.15744,
+    "FRA": -0.94371,
+    "GER": 0.86405,
+    "JAP": 0.3731,
+    "UKG": -0.41241,
+    "USA": 0.57648
+   }
+  }
+ },
+ "chart1b": {
+  "page": 4,
+  "axis_fit_max_error": 5e-05,
+  "values": {
+   "equilibrium_returns": {
+    "AUL": 0.03931,
+    "CAN": 0.06915,
+    "FRA": 0.0836,
+    "GER": 0.09027,
+    "JAP": 0.04302,
+    "UKG": 0.06766,
+    "USA": 0.07554
+   },
+   "shifted_returns": {
+    "AUL": 0.03931,
+    "CAN": 0.06915,
+    "FRA": 0.07832,
+    "GER": 0.10704,
+    "JAP": 0.04302,
+    "UKG": 0.06238,
+    "USA": 0.07554
+   }
+  }
+ },
+ "chart1c": {
+  "page": 5,
+  "axis_fit_max_error": 0.00037,
+  "values": {
+   "equilibrium_weights": {
+    "AUL": 0.01635,
+    "CAN": 0.02197,
+    "FRA": 0.05286,
+    "GER": 0.05566,
+    "JAP": 0.1165,
+    "UKG": 0.12492,
+    "USA": 0.61538
+   },
+   "shifted_weights": {
+    "AUL": -0.02858,
+    "CAN": -0.00798,
+    "FRA": -0.32809,
+    "GER": 0.59385,
+    "JAP": 0.13896,
+    "UKG": -0.11749,
+    "USA": 0.65001
+   }
+  }
+ },
+ "chart2a": {
+  "page": 7,
+  "axis_fit_max_error": 4e-05,
+  "values": {
+   "equilibrium_returns": {
+    "AUL": 0.03935,
+    "CAN": 0.06902,
+    "FRA": 0.08352,
+    "GER": 0.09017,
+    "JAP": 0.043,
+    "UKG": 0.06761,
+    "USA": 0.07548
+   },
+   "bl_returns": {
+    "AUL": 0.04318,
+    "CAN": 0.07566,
+    "FRA": 0.09279,
+    "GER": 0.11029,
+    "JAP": 0.04496,
+    "UKG": 0.06948,
+    "USA": 0.08062
+   }
+  }
+ },
+ "chart2b": {
+  "page": 8,
+  "axis_fit_max_error": 0.00036,
+  "values": {
+   "equilibrium_weights": {
+    "AUL": 0.01597,
+    "CAN": 0.02143,
+    "FRA": 0.05185,
+    "GER": 0.05497,
+    "JAP": 0.11581,
+    "UKG": 0.12361,
+    "USA": 0.61503
+   },
+   "optimal_weights": {
+    "AUL": 0.01597,
+    "CAN": 0.02143,
+    "FRA": -0.03707,
+    "GER": 0.35605,
+    "JAP": 0.11581,
+    "UKG": -0.08855,
+    "USA": 0.61503
+   }
+  }
+ },
+ "chart2c": {
+  "page": 8,
+  "axis_fit_max_error": 0.00023,
+  "values": {
+   "deviation": {
+    "AUL": 0.0,
+    "CAN": 0.0,
+    "FRA": -0.08892,
+    "GER": 0.30132,
+    "JAP": 0.0,
+    "UKG": -0.21237,
+    "USA": 0.0
+   }
+  }
+ },
+ "chart3a": {
+  "page": 9,
+  "axis_fit_max_error": 0.00092,
+  "values": {
+   "view_germany": {
+    "AUL": 0.0,
+    "CAN": 0.0,
+    "FRA": -0.29632,
+    "GER": 0.99767,
+    "JAP": 0.0,
+    "UKG": -0.70582,
+    "USA": 0.0
+   },
+   "view_canada": {
+    "AUL": 0.0,
+    "CAN": 0.99767,
+    "FRA": 0.0,
+    "GER": 0.0,
+    "JAP": 0.0,
+    "UKG": 0.0,
+    "USA": -1.003
+   },
+   "deviation": {
+    "AUL": 0.0,
+    "CAN": 0.40799,
+    "FRA": -0.0834,
+    "GER": 0.28162,
+    "JAP": 0.0,
+    "UKG": -0.2004,
+    "USA": -0.41332
+   }
+  }
+ },
+ "chart3b": {
+  "page": 9,
+  "axis_fit_max_error": 0.00055,
+  "values": {
+   "equilibrium_weights": {
+    "AUL": 0.01626,
+    "CAN": 0.02255,
+    "FRA": 0.05243,
+    "GER": 0.05636,
+    "JAP": 0.11691,
+    "UKG": 0.12478,
+    "USA": 0.6155
+   },
+   "optimal_weights": {
+    "AUL": 0.01626,
+    "CAN": 0.43385,
+    "FRA": -0.03015,
+    "GER": 0.33711,
+    "JAP": 0.11691,
+    "UKG": -0.07418,
+    "USA": 0.20421
+   }
+  }
+ },
+ "chart4": {
+  "page": 10,
+  "axis_fit_max_error": 0.0003,
+  "values": {
+   "lambda_germany": {
+    "example_3": 0.28232,
+    "more_bullish_canada": 0.2763,
+    "less_confident_germany": 0.18403
+   },
+   "lambda_canada": {
+    "example_3": 0.41171,
+    "more_bullish_canada": 0.52956,
+    "less_confident_germany": 0.53457
+   }
+  }
+ },
+ "chart5": {
+  "page": 11,
+  "axis_fit_max_error": 0.00046,
+  "values": {
+   "equilibrium_weights": {
+    "AUL": 0.01515,
+    "CAN": 0.02101,
+    "FRA": 0.05123,
+    "GER": 0.05415,
+    "JAP": 0.11558,
+    "UKG": 0.12337,
+    "USA": 0.6148
+   },
+   "constrained_weights": {
+    "AUL": 0.01612,
+    "CAN": 0.45978,
+    "FRA": -0.03459,
+    "GER": 0.35738,
+    "JAP": 0.1224,
+    "UKG": -0.08042,
+    "USA": 0.21602
+   },
+   "deviation": {
+    "AUL": 0.00052,
+    "CAN": 0.43734,
+    "FRA": -0.08626,
+    "GER": 0.30182,
+    "JAP": 0.00637,
+    "UKG": -0.20327,
+    "USA": -0.39926
+   }
+  }
+ },
+ "chart6": {
+  "page": 12,
+  "axis_fit_max_error": 0.00046,
+  "values": {
+   "equilibrium_weights": {
+    "AUL": 0.01517,
+    "CAN": 0.02103,
+    "FRA": 0.05125,
+    "GER": 0.05419,
+    "JAP": 0.11561,
+    "UKG": 0.12341,
+    "USA": 0.61483
+   },
+   "constrained_weights": {
+    "AUL": -0.04235,
+    "CAN": 0.47442,
+    "FRA": -0.03455,
+    "GER": 0.40714,
+    "JAP": 0.10586,
+    "UKG": -0.11354,
+    "USA": 0.19751
+   },
+   "deviation": {
+    "AUL": -0.05892,
+    "CAN": 0.452,
+    "FRA": -0.08721,
+    "GER": 0.35157,
+    "JAP": -0.01017,
+    "UKG": -0.23735,
+    "USA": -0.41774
+   }
+  }
+ },
+ "chart7": {
+  "page": 13,
+  "axis_fit_max_error": 0.00046,
+  "values": {
+   "equilibrium_weights": {
+    "AUL": 0.01601,
+    "CAN": 0.0207,
+    "FRA": 0.05111,
+    "GER": 0.05462,
+    "JAP": 0.11546,
+    "UKG": 0.12365,
+    "USA": 0.61504
+   },
+   "constrained_weights": {
+    "AUL": 0.08154,
+    "CAN": 0.6595,
+    "FRA": -0.08462,
+    "GER": 0.44305,
+    "JAP": 0.126,
+    "UKG": -0.16417,
+    "USA": -0.06589
+   },
+   "deviation": {
+    "AUL": 0.06632,
+    "CAN": 0.63728,
+    "FRA": -0.13608,
+    "GER": 0.38806,
+    "JAP": 0.009,
+    "UKG": -0.28818,
+    "USA": -0.6813
+   }
+  }
+ }
+}

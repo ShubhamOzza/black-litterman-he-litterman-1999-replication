@@ -1,0 +1,58 @@
+{
+ "_about": "Numbers transcribed from the paper with their page. Pages are the printed page numbers (the summary page before page 1 is unnumbered). Percentages are stored as fractions (0.05 = 5%). Bar heights measured from the charts are in paper/chart_values.json, written by tools/digitize_charts.py.",
+ "citation": "He, G. and Litterman, R. (1999). The Intuition Behind Black-Litterman Model Portfolios. Goldman Sachs Investment Management Research, December 1999.",
+ "countries": ["AUL", "CAN", "FRA", "GER", "JAP", "UKG", "USA"],
+ "country_names": ["Australia", "Canada", "France", "Germany", "Japan", "UK", "USA"],
+
+ "table1": {
+  "_source": "p.16, Appendix A, Table 1",
+  "volatility": [0.160, 0.203, 0.248, 0.271, 0.210, 0.200, 0.187],
+  "weight": [0.016, 0.022, 0.052, 0.055, 0.116, 0.124, 0.615],
+  "equilibrium_return": [0.039, 0.069, 0.084, 0.090, 0.043, 0.068, 0.076],
+  "printed_decimals_pct": 1
+ },
+ "table2": {
+  "_source": "p.16, Appendix A, Table 2, lower triangle row by row (CAN, FRA, GER, JAP, UKG, USA)",
+  "lower": [[0.488],
+            [0.478, 0.664],
+            [0.515, 0.655, 0.861],
+            [0.439, 0.310, 0.355, 0.354],
+            [0.512, 0.608, 0.783, 0.777, 0.405],
+            [0.491, 0.779, 0.668, 0.653, 0.306, 0.652]]
+ },
+ "delta": {"_source": "p.4, footnote 3", "value": 2.5},
+ "confidence_rule": {"_source": "p.6, footnote 6", "text": "omega / tau = p' Sigma p; tau need not be specified because only omega/tau enters the expected returns"},
+
+ "chart1a": {
+  "_source": "p.3, text and data labels of Chart 1A",
+  "equal_return": 0.07,
+  "shift": 0.025,
+  "quoted": {"AUL_equal": 0.714, "GER_equal": -0.335, "FRA_shifted": -0.948}
+ },
+ "chart1b": {
+  "_source": "p.4, text and data labels of Chart 1B",
+  "view_spread": 0.05,
+  "rules": ["Germany's return is 5% above the market-cap weighted average of France and the UK",
+            "the market-cap weighted sum of the European returns stays at its equilibrium value",
+            "the difference between France and the UK stays at its equilibrium value"],
+  "labels_unsigned": {"FRA": 0.006, "GER": 0.017, "UKG": 0.004}
+ },
+ "view1": {"_source": "p.6", "long": "GER", "short": ["FRA", "UKG"], "short_weights": "market cap", "q": 0.05},
+ "view2": {"_source": "p.9", "long": "CAN", "short": ["USA"], "q": 0.03},
+ "chart4": {"_source": "p.10", "q_canada_more_bullish": 0.04, "confidence_germany_factor": 0.5,
+            "text": "half as confident in the Germany view, with the Canada view at 4%"},
+ "chart5": {"_source": "p.11", "risk_target": 0.20},
+
+ "claims": {
+  "_source": "the summary page, pp.5-11, Appendix B items 5-7 and Appendix C items 1-5",
+  "p1": "The unconstrained optimal portfolio is the market equilibrium portfolio plus a weighted sum of portfolios representing an investor's views (summary page; p.8; Appendix B item 5).",
+  "p2": "The weight on a view is positive when the view is more bullish than the one implied by the equilibrium and other views (summary page; p.10; Appendix B item 6).",
+  "p3": "The weight increases as the investor becomes more bullish on the view and as she becomes more confident about it (summary page; p.10; Appendix B item 7).",
+  "p4": "Translating the view into returns by hand moves the weights of countries she has no view on (p.5, Chart 1C).",
+  "p5": "The Black-Litterman return on the view portfolio rises from equilibrium but stays below the 5% of the view (p.6).",
+  "p6": "France's and the UK's expected returns rise even though the view says they lag Germany (p.7, Chart 2A).",
+  "p7": "Under a risk constraint the optimal portfolio is the unconstrained one scaled to the risk target, and the deviation from equilibrium is no longer only the view portfolios (p.11, Appendix C item 3).",
+  "p8": "Under risk and budget constraints the optimal portfolio is a combination of the unconstrained portfolio and the global minimum-variance portfolio (p.12, Appendix C item 4).",
+  "p9": "Adding a beta constraint adds the market portfolio to that combination (p.12, Appendix C item 5)."
+ }
+}
