@@ -51,3 +51,15 @@ The backtest, now to November 2026 (308 months), tells the October story with on
 The other two blind extensions both helped. The Ledoit-Wolf covariance raised the BL Sharpe ratio by 0.049, just inside the 0.05 I registered. Estimating q from the view's own past returns raised it to 0.54, above the fixed 5% (claim e6 holds). That comes from the view getting smaller as momentum stopped paying: the estimated q fell from 14.6% at its highest to 1.5% at the end, and never went negative. Against market cap the difference is not significant (p = 0.43).
 
 The long-only constraint matters a lot in practice. Unconstrained, the monthly tilt is exactly the view portfolio, as the paper says. Long-only, the view portfolio explains on average 43% of the tilt, and in 2015-2020 about 15%.
+
+## 5. The write-up
+
+The notebook, README, project page and model card are generated from results.json: tools/make_notebook.py writes the notebook's text with every number as a token, and tools/render.py does the same for the README and docs/index.html. A test fails if either falls out of date. The notebook reruns the paper's exhibits and the whole backtest live and checks the backtest against results.json.
+
+Writing it up made me check every sentence against the tables, and three things changed:
+
+- In entry 4 I wrote that the view explained about 15% of the long-only tilt in 2015-2020. The 12-month average in those years ran from about 10% to 25%, lowest in 2020. The notebook now gives the range from the data.
+- A first draft said the paper's charts "look float-adjusted" and that the momentum ranking kept moving the US in and out. Neither is something I measured, so the first is now a possibility and the second is gone.
+- The figure titles and the Chart 1B table had paper numbers typed into the code. They now come from paper/targets.json.
+
+The humanizer pass took out a few closing lines that only restated the paragraph before them.

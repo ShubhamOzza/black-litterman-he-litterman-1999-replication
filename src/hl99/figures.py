@@ -42,8 +42,9 @@ def make_all(res: dict, btr: dict, ex, md: dict) -> None:
 
     # 1. Chart 1A
     fig, ax = plt.subplots(figsize=(8, 3.6))
-    _bars(ax, names, [("all returns 7%", rep["chart1a"]["equal_returns"], S[0]),
-                      ("Germany +2.5%, France and UK -2.5%", rep["chart1a"]["shifted_for_europe"], S[1])],
+    t1a = res["targets_chart1a"]
+    _bars(ax, names, [(f"all returns {t1a['equal_return']:.0%}", rep["chart1a"]["equal_returns"], S[0]),
+                      (f"Germany +{t1a['shift']:.1%}, France and UK -{t1a['shift']:.1%}", rep["chart1a"]["shifted_for_europe"], S[1])],
           [meas["chart1a"]["equal_returns"], meas["chart1a"]["shifted_for_europe"]])
     ax.scatter([], [], label="paper's bars, measured", **RING)
     ax.set_ylabel("weight (%)")
@@ -146,7 +147,7 @@ def make_all(res: dict, btr: dict, ex, md: dict) -> None:
     # 7. Charts 5-7
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.6), sharey=True)
     for ax, ch, title in zip(axes, ("chart5", "chart6", "chart7"),
-                             ("Chart 5: risk 20%", "Chart 6: + budget", "Chart 7: + beta 1")):
+                             (f"Chart 5: risk {p['constrained']['sigma']:.0%}", "Chart 6: + budget", "Chart 7: + beta 1")):
         _bars(ax, names, [("market weight", rep[ch]["equilibrium_weights"], S[0]),
                           ("constrained optimum", rep[ch]["constrained_weights"], S[1]),
                           ("deviation", rep[ch]["deviation"], S[2])],
@@ -169,7 +170,7 @@ def make_all(res: dict, btr: dict, ex, md: dict) -> None:
         a2.plot(wealth.index, (wealth / wealth.cummax() - 1) * 100, color=col, lw=1.2)
     a1.set_yscale("log")
     a1.set_ylabel("growth of $1 (log)")
-    a1.set_title("Seven country ETFs, after 10 bp costs")
+    a1.set_title(f"Seven country ETFs, after {res['cost_bp']:g} bp costs")
     a1.legend(loc="upper left")
     a2.set_ylabel("drawdown (%)")
     _save(fig, "fig8_backtest.png")

@@ -102,7 +102,7 @@ def run_backtests(cfg: dict, md: dict, ex) -> dict:
     }
     q_used = estq["q"]
     return {
-        "cap_w": cap_w, "nets": nets, "weights": weights, "view_ret": view_ret, "r2": base,
+        "cap_w": cap_w, "nets": nets, "weights": weights, "view_ret": view_ret, "r2": base, "q_est_used": estq["q"],
         "results": {
             "first_held": str(held[0].date())[:7], "last_held": str(held[-1].date())[:7], "n_months": int(len(held)),
             "first_return": str(ret.index[0].date())[:7],
@@ -155,7 +155,9 @@ def tables(res: dict) -> dict:
     rows = [{"Reading": f"Text rules, Germany spread {h['spread']:.0%}",
              "Shifts FRA / GER / UKG (pts)": " / ".join(f"{h['shifts'][c] * 100:+.2f}" for c in ("FRA", "GER", "UKG")),
              "Largest gap to Chart 1C bars (pts)": f"{h['gap_1c'] * 100:.2f}"} for h in cb["readings"].values()]
-    rows.append({"Reading": "Chart 1B data labels", "Shifts FRA / GER / UKG (pts)": "-0.60 / +1.70 / -0.40",
+    lab = res["targets_labels"]
+    rows.append({"Reading": "Chart 1B data labels",
+                 "Shifts FRA / GER / UKG (pts)": f"{-lab['FRA'] * 100:+.2f} / {lab['GER'] * 100:+.2f} / {-lab['UKG'] * 100:+.2f}",
                  "Largest gap to Chart 1C bars (pts)": f"{cb['labels']['gap_1c'] * 100:.2f}"})
     rows.append({"Reading": "Chart 1B bars, measured",
                  "Shifts FRA / GER / UKG (pts)": " / ".join(f"{cb['measured_shift'][c] * 100:+.2f}" for c in ("FRA", "GER", "UKG")),
@@ -226,9 +228,38 @@ def main() -> dict:
                     "max_chart_tol": max(v["tol"] for v in paper["charts"].values()),
                     "weight_known_error_max": max(v["known_error"] for k, v in paper["charts"].items()),
                     "us_weight_market": btr["results"]["stats"]["market_cap"]["avg_us_weight"]}
+    hand = paper["chart1b"]["readings"]
+    h4, h5 = hand[f"{min(cfg['replication']['chart1b_spreads']):.2f}"], hand[f"{max(cfg['replication']['chart1b_spreads']):.2f}"]
+    roll = btr["r2"]["r2_long_only"].rolling(12).mean().dropna()
+    qser = btr["q_est_used"]
+    st = btr["results"]["stats"]
+    res["prose"].update({
+        "hand_low_spread": h4["spread"], "hand_high_spread": h5["spread"],
+        "hand_low_gap_1c": h4["gap_1c"], "hand_high_gap_1c": h5["gap_1c"], "hand_low_gap_1b": h4["gap_1b"],
+        "hand_high_gap_1b": h5["gap_1b"],
+        "hand_low_fra_w": h4["weights"]["FRA"], "hand_high_fra_w": h5["weights"]["FRA"],
+        "hand_low_ger_w": h4["weights"]["GER"], "hand_high_ger_w": h5["weights"]["GER"],
+        "hand_low_shift_ger": h4["shifts"]["GER"], "hand_low_shift_fra": h4["shifts"]["FRA"],
+        "hand_high_shift_ger": h5["shifts"]["GER"], "hand_high_shift_fra": h5["shifts"]["FRA"],
+        "r2_roll_min": float(roll.min()), "r2_roll_min_year": int(roll.idxmin().year),
+        "r2_roll_max": float(roll.max()), "r2_roll_max_year": int(roll.idxmax().year),
+        "q_est_max_year": int(qser.idxmax().year), "q_est_end_year": int(qser.index[-1].year),
+        "sharpe_shrink_diff": st["bl_shrinkage"]["sharpe"] - st["bl_momentum"]["sharpe"],
+        "sharpe_estq_diff": st["bl_estimated_q"]["sharpe"] - st["bl_momentum"]["sharpe"],
+        "sharpe_bl_gap": st["market_cap"]["sharpe"] - st["bl_momentum"]["sharpe"],
+        "naive_dd_gap": st["market_cap"]["max_dd"] - st["naive_mean_variance"]["max_dd"],
+        "years_backtest": btr["results"]["n_months"] / 12,
+        "item7_cells": len(paper["item7"]["canada"]["q"]) * len(paper["item7"]["canada"]["m"]),
+        "coef7_c_abs": abs(paper["constrained"]["coef7"][2]),
+        "exact_max": max(paper["one_view"]["span_resid"], paper["two_views"]["span_resid"], paper["two_views"]["item6_gap"],
+                         abs(paper["one_view"]["lam"] - paper["one_view"]["lam_formula"]),
+                         max(abs(a - b) for a, b in zip(paper["two_views"]["lam"], paper["two_views"]["lam_formula"]))),
+    })
+    res["targets_labels"] = targets["chart1b"]["labels_unsigned"]
     res["tables"] = tables(res)
+    del res["targets_labels"]
     res["tables"].update(claims_table(res, cfg, targets))
-    figures.make_all(res, btr, ex, md)
+    figures.make_all({**res, "targets_chart1a": targets["chart1a"], "cost_bp": cfg["backtest"]["cost_bp"]}, btr, ex, md)
     out = path("reports/results.json")
     out.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8", newline="\n")
     print(out)

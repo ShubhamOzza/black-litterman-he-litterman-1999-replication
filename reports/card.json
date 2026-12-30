@@ -1,0 +1,14 @@
+{
+ "tag": "Replication",
+ "title": "Is a Black-Litterman Portfolio Just the Market Plus Your Views? Replicating He & Litterman (1999)",
+ "desc": "Rebuilt He and Litterman's seven-market example from its two tables and measured all 181 bars of its twelve charts from the PDF. 18 of 18 claims hold: the unconstrained portfolio is the market plus the views to 2e-15, and the measured charts corrected two of my earlier readings. On seven country ETFs since 2001 a momentum view had no edge, and the blend's Sharpe ratio of 0.38 trailed the market's 0.50 (p = 0.03).",
+ "stack": [
+  "Python",
+  "NumPy",
+  "SciPy",
+  "PyMuPDF",
+  "Black-Litterman"
+ ],
+ "page": "projects/black-litterman-he-litterman-1999-replication.html",
+ "thumb": "<svg viewBox=\"0 0 320 160\" preserveAspectRatio=\"none\"><text x=\"160\" y=\"16\" font-family=\"IBM Plex Mono,monospace\" font-size=\"8.5\" fill=\"rgba(20,30,20,.45)\" text-anchor=\"middle\">MARKET WEIGHTS vs TWO-VIEW BL WEIGHTS</text><line x1=\"14\" y1=\"128.1\" x2=\"306\" y2=\"128.1\" stroke=\"#9aa5b1\" stroke-width=\"0.8\"/><rect x=\"22\" y=\"125.5\" width=\"13\" height=\"2.6\" fill=\"#9aa5b1\"/><rect x=\"37\" y=\"125.5\" width=\"13\" height=\"2.6\" fill=\"#1F5C3E\"/><circle cx=\"43.5\" cy=\"125.5\" r=\"2.6\" fill=\"none\" stroke=\"#B5432F\" stroke-width=\"1.2\"/><rect x=\"63\" y=\"124.6\" width=\"13\" height=\"3.5\" fill=\"#9aa5b1\"/><rect x=\"78\" y=\"59.0\" width=\"13\" height=\"69.1\" fill=\"#1F5C3E\"/><circle cx=\"84.5\" cy=\"58.9\" r=\"2.6\" fill=\"none\" stroke=\"#B5432F\" stroke-width=\"1.2\"/><rect x=\"104\" y=\"119.8\" width=\"13\" height=\"8.3\" fill=\"#9aa5b1\"/><rect x=\"119\" y=\"128.1\" width=\"13\" height=\"5.0\" fill=\"#1F5C3E\"/><circle cx=\"125.5\" cy=\"132.9\" r=\"2.6\" fill=\"none\" stroke=\"#B5432F\" stroke-width=\"1.2\"/><rect x=\"145\" y=\"119.3\" width=\"13\" height=\"8.8\" fill=\"#9aa5b1\"/><rect x=\"160\" y=\"74.3\" width=\"13\" height=\"53.8\" fill=\"#1F5C3E\"/><circle cx=\"166.5\" cy=\"74.3\" r=\"2.6\" fill=\"none\" stroke=\"#B5432F\" stroke-width=\"1.2\"/><rect x=\"186\" y=\"109.6\" width=\"13\" height=\"18.5\" fill=\"#9aa5b1\"/><rect x=\"201\" y=\"109.6\" width=\"13\" height=\"18.5\" fill=\"#1F5C3E\"/><circle cx=\"207.5\" cy=\"109.4\" r=\"2.6\" fill=\"none\" stroke=\"#B5432F\" stroke-width=\"1.2\"/><rect x=\"227\" y=\"108.3\" width=\"13\" height=\"19.8\" fill=\"#9aa5b1\"/><rect x=\"242\" y=\"128.1\" width=\"13\" height=\"11.9\" fill=\"#1F5C3E\"/><circle cx=\"248.5\" cy=\"139.9\" r=\"2.6\" fill=\"none\" stroke=\"#B5432F\" stroke-width=\"1.2\"/><rect x=\"268\" y=\"30.0\" width=\"13\" height=\"98.1\" fill=\"#9aa5b1\"/><rect x=\"283\" y=\"95.6\" width=\"13\" height=\"32.5\" fill=\"#1F5C3E\"/><circle cx=\"289.5\" cy=\"95.5\" r=\"2.6\" fill=\"none\" stroke=\"#B5432F\" stroke-width=\"1.2\"/></svg>"
+}

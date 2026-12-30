@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is a Black-Litterman portfolio just the market plus your views? He &amp; Litterman (1999) replication</title>
+<meta name="description" content="A replication of He and Litterman (1999): the seven-country Black-Litterman example rebuilt from its two tables, every chart measured from the PDF, and a monthly test on country ETFs since 2001.">
+<!-- Generated from docs/index.template.html by tools/render.py. Every number comes from reports/results.json. -->
+<style>
+  :root { --ink: #191919; --ink2: #666666; --accent: #1d5fb0; --deep: #0f2f57; --card: #f3f6fa; --line: #dde3ea; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecf0; --ink2: #a8b2bd; --accent: #7fb2ee; --card: #18212b; --line: #2a3644; --bg: #0f151c; }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { font-family: Cambria, Georgia, serif; line-height: 1.2; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: #0f2f57; color: #fff; padding: 64px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 12px; }
+  .hero p.lead { font-size: 20px; color: #e3ecf7; max-width: 780px; margin: 0 0 26px; }
+  .hero .meta { color: #a9c4e6; font-size: 15px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #f47230; color: #191919; }
+  .btn.ghost { border: 1.5px solid #a9c4e6; color: #fff; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding: 12px 24px; font-size: 15px; white-space: nowrap; }
+  nav.toc a { text-decoration: none; color: var(--ink2); }
+  section { padding: 48px 0 8px; }
+  section h2 { font-size: 30px; margin: 0 0 8px; }
+  p.sub { color: var(--ink2); max-width: 800px; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 24px 0; }
+  .stat { background: var(--card); border-radius: 12px; padding: 20px; }
+  .stat .n { font-family: Cambria, Georgia, serif; font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat .l { font-weight: 700; }
+  .stat .s { color: var(--ink2); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+  th { text-align: left; background: #0f2f57; color: #fff; padding: 9px 11px; font-weight: 600; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 8px; }
+  .note { background: var(--card); border-left: 4px solid #f47230; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  code { font-size: 15px; }
+  footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Is a Black-Litterman portfolio just the market plus your views?</h1>
+    <p class="lead">A replication of He and Litterman (1999): their seven-market example rebuilt from two tables, all
+      {{results.prose.bars_n}} bars of their twelve charts measured from the PDF, and the model run every month on
+      seven country ETFs from {{results.backtest.first_held}} to {{results.backtest.last_held}}.</p>
+    <div class="btns">
+      <a class="btn primary" href="#results">See the results</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/black-litterman-he-litterman-1999-replication">Code on GitHub</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/black-litterman-he-litterman-1999-replication/blob/main/notebooks/He_Litterman_1999_Replication.ipynb">The notebook</a>
+      <a class="btn ghost" href="https://www.cis.upenn.edu/~mkearns/finread/intuition.pdf">The paper</a>
+    </div>
+    <div class="meta">Shubham Oza &middot; Black-Litterman replication &middot; data to {{results.data.last_return}}</div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#results">Results</a><a href="#charts">Measured charts</a><a href="#chart1b">Chart 1B</a>
+  <a href="#views">Views</a><a href="#constraints">Constraints</a><a href="#after">After the paper</a><a href="#limits">Limits</a>
+</div></nav>
+<main class="wrap">
+<section id="results">
+  <h2>Results at a glance</h2>
+  <div class="stats">
+    <div class="stat"><div class="n">{{results.prose.claims_held}} / {{results.prose.claims_n}}</div><div class="l">claims about the paper hold</div>
+      <div class="s">registered before the run, each with its test</div></div>
+    <div class="stat"><div class="n">{{results.prose.bars_n}}</div><div class="l">chart bars measured from the PDF</div>
+      <div class="s">all within each chart's own precision</div></div>
+    <div class="stat"><div class="n">{{results.prose.exact_max:.0e}}</div><div class="l">left over after removing the views</div>
+      <div class="s">the unconstrained deviation is the view portfolios</div></div>
+    <div class="stat"><div class="n">{{results.backtest.stats.bl_momentum.sharpe:.2f}}</div><div class="l">Sharpe ratio, BL + momentum</div>
+      <div class="s">market cap {{results.backtest.stats.market_cap.sharpe:.2f}}; difference p = {{results.backtest.sharpe_tests.bl_momentum.p:.2f}}</div></div>
+  </div>
+  <p class="sub">Without constraints the Black-Litterman portfolio is the market plus the view portfolios, exactly, with
+    the weights the paper's Appendix B gives. The paper's charts agree with the replication once they are measured
+    instead of eyeballed, and measuring them corrected two of my own earlier conclusions.</p>
+</section>
+<section id="charts">
+  <h2>Every chart, measured</h2>
+  <p class="sub">The PDF draws each bar as a rectangle, so each bar can be measured. Bars with known values set each
+    chart's precision, and the tolerance is {{config.replication.chart_tolerance.multiple}} times that.</p>
+  <div class="scroll">{{htmltable:charts}}</div>
+  <figure><img src="figures/fig2_measured_vs_replicated.png" alt="Measured chart bars against replicated weights, with the gaps">
+    <figcaption>The gaps scatter around zero with no pattern: measurement noise, not disagreement.</figcaption></figure>
+  <figure><img src="figures/fig1_chart1a.png" alt="Chart 1A replicated, with the paper's measured bars">
+    <figcaption>Chart 1A: a {{targets.chart1a.shift:.1%}} change in three returns takes France to
+      {{results.paper.chart1a.shifted_for_europe.FRA:.1%}}.</figcaption></figure>
+</section>
+<section id="chart1b">
+  <h2>Chart 1B follows the text's rules, with a different number</h2>
+  <p class="sub">The text writes the view in by hand with three rules and a {{targets.chart1b.view_spread:.0%}} spread for
+    Germany. The bars follow all three rules with a {{results.prose.chart1b_spread:.0%}} spread. The chart's data labels
+    match neither.</p>
+  <div class="scroll">{{htmltable:chart1b}}</div>
+  <figure><img src="figures/fig3_chart1c.png" alt="Chart 1C weights under three readings of Chart 1B, against the measured bars">
+    <figcaption>Only the {{results.prose.chart1b_spread:.0%}} reading lands on every measured bar of Chart 1C.</figcaption></figure>
+</section>
+<section id="views">
+  <h2>One view, two views, and how the weights move</h2>
+  <p class="sub">With two views the deviation from market weights is {{results.paper.two_views.lam.0:.3f}} times the
+    Germany view plus {{results.paper.two_views.lam.1:.3f}} times the Canada view, and Australia and Japan do not move.
+    Appendix B's rule for adding a view gives the same weights to {{results.paper.two_views.item6_gap:.0e}}.</p>
+  <figure><img src="figures/fig4_two_views.png" alt="Two-view deviation and the view portfolios">
+    <figcaption>The Canada view gets the larger weight because, with only the Germany view, Canada was expected to trail the
+      US by {{results.paper.item7.canada.implied_q:.2%}}.</figcaption></figure>
+  <div class="scroll">{{htmltable:chart4}}</div>
+  <figure><img src="figures/fig5_chart4.png" alt="Chart 4 view weights, optimised against Sigma and against Sigma plus M">
+    <figcaption>Against Σ the bars match within {{results.paper.chart4.sigma.max_gap:.4f}}; against Σ + M the Canada bars
+      miss by up to {{results.paper.chart4.sigma_plus_m.max_gap:.3f}}.</figcaption></figure>
+  <figure><img src="figures/fig6_item7.png" alt="Weight on the Canada view by q and confidence">
+    <figcaption>Appendix B item 7 on a grid: the weight rises with q at every confidence, and with confidence at every q.</figcaption></figure>
+</section>
+<section id="constraints">
+  <h2>Risk, budget and beta constraints (Charts 5 to 7)</h2>
+  <p class="sub">Appendix C gives the shape of each solution. I solved its coefficients from the constraints and checked
+    them with an optimiser: the gap is at most {{results.paper.constrained.optimiser_gap.chart5:.0e}}.</p>
+  <div class="scroll">{{htmltable:constrained}}</div>
+  <figure><img src="figures/fig7_constrained.png" alt="Constrained portfolios of Charts 5 to 7 with measured bars">
+    <figcaption>With beta forced to 1 the US goes short, to {{results.paper.constrained.chart7.USA:.1%}}.</figcaption></figure>
+</section>
+<section id="after">
+  <h2>After the paper: country ETFs, {{results.backtest.first_held}} to {{results.backtest.last_held}}</h2>
+  <p class="sub">A 12-1 momentum view, long the top two markets and short the bottom two, blended with the market
+    every month; long-only, after {{config.backtest.cost_bp}} bp costs. The view had no edge (t =
+    {{results.backtest.view.t:.2f}}), so the blend trailed the market. Estimating the view's size from its own record
+    shrank it as momentum stopped paying.</p>
+  <div class="scroll">{{htmltable:backtest}}</div>
+  <figure><img src="figures/fig8_backtest.png" alt="Growth of one dollar and drawdowns for four strategies">
+    <figcaption>Naive mean-variance kept {{results.backtest.stats.naive_mean_variance.avg_max_weight:.0%}} in one market on
+      average and fell {{results.backtest.stats.naive_mean_variance.max_dd:.0%}} at its worst.</figcaption></figure>
+  <figure><img src="figures/fig9_long_only_r2.png" alt="Share of the long-only tilt explained by the view portfolio">
+    <figcaption>Unconstrained, the tilt is all view; long-only, the view explains {{results.backtest.long_only.r2_long_only_mean:.0%}}
+      of it on average.</figcaption></figure>
+  <div class="scroll">{{htmltable:claims_ext}}</div>
+</section>
+<section id="limits">
+  <h2>Limits</h2>
+  <div class="note">Measured bars are only as precise as the chart, up to {{results.prose.weight_known_error_max:.2%}} on
+    Chart 1A. Chart 4 has no known bar, and its tolerance was set after seeing one bar. The backtest settings were used
+    before in my October version, so only its new tests are blind. Seven markets is a small set for momentum, and the
+    drifted cap weights ignore issuance and buybacks. Nothing was changed after pre-registration.</div>
+</section>
+</main>
+<footer><div class="wrap">Shubham Oza &middot; <a href="https://shubhamozza.github.io/shubhamoza.github.io/">Portfolio</a> &middot;
+  Every number on this page is generated from reports/results.json.</div></footer>
+</body>
+</html>
