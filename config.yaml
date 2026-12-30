@@ -1,0 +1,104 @@
+# Every setting of the replication. Committed on its own before any new result was computed.
+# The October 2026 notebook already computed Table 1, the Chart 1A weights, the one- and two-view examples, Chart 4,
+# the constrained portfolios and the whole backtest, and the chart digitizer (commit 1) showed me the Chart 1B and
+# Chart 4 bars. Settings marked "seen" were fixed after seeing those results. Everything marked "blind" (the
+# tolerance rule for the measured charts, Appendix B items 6 and 7, the closed-form Appendix C coefficients, the
+# Sharpe-ratio test, the shrinkage covariance, the estimated view size, the long-only diagnostics and the claims)
+# is registered before any of it was run.
+
+paper:
+  citation: "He, G. and Litterman, R. (1999). The Intuition Behind Black-Litterman Model Portfolios. Goldman Sachs Investment Management Research."
+  pdf_url: "https://www.cis.upenn.edu/~mkearns/finread/intuition.pdf"   # a public copy; the PDF is not redistributed here
+  pdf_file: paper/he_litterman_1999.pdf
+
+model:
+  tau: 0.05                  # only omega/tau enters the returns (p.6 footnote 6); tau matters only for the Sigma+M variant
+  confidence: "omega_k = tau * p_k' Sigma p_k, divided by a confidence multiplier (1 = the paper's rule)"
+  optimise_against: sigma    # Appendix C item 1: w* = Sigma^-1 mu / delta. The Sigma + M variant is reported for comparison only
+  less_confident_factor: 0.5 # "half as confident" (p.10) read as omega doubled, seen
+
+replication:
+  exact_tol: 1.0e-10         # blind: projection residuals and formula-vs-formula gaps that should be zero up to rounding
+  optimiser_tol: 1.0e-6      # blind: closed form vs SLSQP on the constrained problems (weights)
+  table1_decimals: 3         # Table 1 is printed to 0.1%, so Pi rounded to 3 decimals must equal it, seen
+  quoted_tol: 0.0005         # Chart 1A's three quoted weights, printed to 0.1%, seen
+  chart_tolerance:
+    rule: "3 x the largest gap between a chart's known bars and their known values, at least the floor"   # blind
+    multiple: 3
+    floor: 0.001
+    known_bars:              # which bars of each chart have known values, and where those come from
+      chart1a: quoted        # the three weights printed in the text
+      chart1b: equilibrium_returns
+      chart1c: equilibrium_weights
+      chart2a: equilibrium_returns
+      chart2b: equilibrium_weights
+      chart2c: chart2b       # no known bar of its own; uses Chart 2B's, drawn at a coarser scale on the same page
+      chart3a: view_portfolios
+      chart3b: equilibrium_weights
+      chart5: equilibrium_weights
+      chart6: equilibrium_weights
+      chart7: equilibrium_weights
+    chart4_tol: 0.005        # seen: Chart 4 has no known bar; the Canada bar in Example 3 was measured in commit 1
+  chart1b_spreads: [0.04, 0.05]   # the Germany spread of rule 1: the text says 5%; 4% fits the bars (seen in commit 1)
+  item7_grid:                # blind: Appendix B item 7 checked on a grid around the two-view example
+    q: {start: 0.0, stop: 0.10, step: 0.005}
+    confidence_multiplier: [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0]
+  risk_target_from: targets  # 20% (p.11)
+
+data:
+  refresh: false             # true re-downloads every file; the run records the first and last date of each series
+  tickers: {AUL: EWA, CAN: EWC, FRA: EWQ, GER: EWG, JAP: EWJ, UKG: EWU, USA: SPY}
+  prices: "Yahoo month-end close and adjusted close"
+  download_start: "1996-01-01"
+  first_return: "1996-04"    # the six iShares country funds start trading in March 1996
+  last_month: "2026-11"      # last complete month before the run (October stopped at 2026-09)
+  risk_free: {source: FRED, id: TB3MS, lag_months: 1}   # last month's 3-month T-bill yield, known at the start of the month
+  fred_url: "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
+  world_bank: {indicator: CM.MKT.LCAP.CD, years: "1999:2024", use: check_only}
+  cap_weight_anchor: "1999-12"   # the paper's Table 1 weights, drifted monthly with each fund's price (not total-return) index
+
+backtest:                    # all seen (October), unchanged so the numbers can be compared
+  window_months: 60
+  first_decision: "2001-03"  # first month-end with 60 months of history; first holding month is April 2001
+  delta: 2.5
+  view: {kind: momentum_12_1, lookback: 12, skip: 1, n_long: 2, n_short: 2, side_weight: 0.5}
+  q: 0.05
+  confidence_multiplier: 1.0
+  portfolio: long_only_fully_invested
+  cost_bp: 10                # per dollar traded, turnover measured against drifted weights
+  strategies: [market_cap, bl_momentum, naive_mean_variance, equal_weight]
+  sensitivity: {q: [0.02, 0.05, 0.10], confidence_multiplier: [0.5, 1.0, 2.0]}
+  subperiods: [["2001", "2008"], ["2009", "2016"], ["2017", "2026"]]
+
+extension:                   # all blind
+  sharpe_test: {method: jobson_korkie_memmel, against: market_cap, alpha: 0.05, two_sided: true}
+  shrinkage: {method: ledoit_wolf_2004_identity}   # replaces the sample covariance for prior and optimiser
+  estimated_q: {method: "12 x mean of all past monthly returns of the view portfolio", min_history_months: 24}
+  long_only_diagnostic: "R^2 of the BL active weights (BL minus market) projected on that month's view portfolio, long-only vs unconstrained"
+
+claims:                      # blind: what has to hold for each claim to count as replicated
+  c1:  {paper: p1, test: "one view: max |w* - w_eq - p lambda| below exact_tol, and the four no-view markets keep their weight"}
+  c2:  {paper: p1, test: "two views: max |w* - w_eq - P' Lambda| below exact_tol"}
+  c3:  {paper: p1, test: "Lambda from projection equals the Appendix B item 5 formula, one and two views, below exact_tol"}
+  c4:  {paper: p2, test: "adding the Canada view to the Germany view with the item 6 update gives the two-view Lambda, below exact_tol"}
+  c5:  {paper: p2, test: "on the item 7 grid, the sign of the added view's weight equals the sign of q - p' mu_old in every cell"}
+  c6:  {paper: p3, test: "on the item 7 grid, lambda_k strictly increases with q_k (each confidence)"}
+  c7:  {paper: p3, test: "on the item 7 grid, |lambda_k| increases with the confidence multiplier (each q with q != p' mu_old)"}
+  c8:  {paper: p3, test: "Chart 4: lambda_Canada rises from Example 3 to more bullish; lambda_Germany falls when less confident"}
+  c9:  {paper: p4, test: "Chart 1C: at least one of AUL, CAN, JAP, USA moves by more than 1 point under the hand-made view"}
+  c10: {paper: p5, test: "p' mu_BL lies strictly between p' Pi and q for the Germany view"}
+  c11: {paper: p6, test: "Chart 2A: France's and the UK's BL returns exceed their equilibrium returns"}
+  c12: {paper: p7, test: "risk constraint: closed form equals the optimiser within optimiser_tol, and AUL or JAP deviates by more than 0.1 point"}
+  c13: {paper: p8, test: "risk + budget: optimiser solution equals a w* + b w_mv with a, b solved from the two constraints, within optimiser_tol"}
+  c14: {paper: p9, test: "risk + budget + beta: optimiser solution equals a w* + b w_mv + c w_eq with a, b, c solved from the constraints, within optimiser_tol"}
+  c15: {paper: tables, test: "Table 1 to its printed decimal and the three quoted Chart 1A weights within quoted_tol"}
+  c16: {paper: charts, test: "every measured bar of Charts 1A, 2A-2C, 3A-3B and 5-7 matches the replication within its chart's tolerance"}
+  c17: {paper: chart4, test: "the six Chart 4 bars match within chart4_tol with weights optimised against Sigma, and at least one misses with Sigma + M"}
+  c18: {paper: chart1b, test: "the Chart 1B/1C bars match the three text rules within tolerance at one of chart1b_spreads; reported which"}
+  ext:
+    e1: {paper: "p.13: momentum portfolios are consistently profitable", test: "momentum view portfolio mean return > 0 with t > 2 over the backtest"}
+    e2: {test: "BL + momentum Sharpe ratio not significantly different from market cap (Jobson-Korkie-Memmel, 5%)"}
+    e3: {test: "naive mean-variance average largest weight exceeds BL + momentum's"}
+    e4: {test: "sensitivity grid: BL Sharpe falls as q rises at each confidence, and as confidence rises at each q"}
+    e5: {test: "shrinkage covariance changes the BL + momentum Sharpe ratio by less than 0.05"}
+    e6: {test: "estimated q gives a higher BL Sharpe ratio than the fixed q of 5%"}

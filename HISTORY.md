@@ -16,3 +16,11 @@ The first measurements already change two October conclusions:
 - Chart 1B's bars move France and the UK down by the same amount, 0.53 points, and Germany up by 1.68. That satisfies the text's second and third rules exactly. With those returns the weights match Chart 1C's bars to within 0.25 points, while the data labels (0.6, 1.7 and 0.4) miss by up to 4.5. So the chart follows the rules, not its labels, but with a 4% spread for Germany instead of the 5% in the text. October had this backwards.
 
 I typed every printed number into paper/targets.json with its page and wrote the plan in docs/proposal.md. The old notebook moved to notebooks/_october_version.ipynb so its numbers can be compared with the new code. data/ is no longer tracked: the ETF, T-bill and World Bank files are downloaded by the code. The paper's PDF stays local because of its copyright; its URL goes in config.yaml. The tutor notes and LinkedIn draft stay local too.
+
+## 2. Pre-registration
+
+Before computing anything new I wrote every setting into config.yaml and committed it on its own: the model settings, the exactness tolerances, a rule for the measured charts, the backtest and its extensions, and 18 claims about the paper plus 6 about the extension, each with the test that decides it.
+
+The chart rule is the important one. A measured bar can only be held to the precision of the measurement, and that differs by chart (Chart 1A spans 225 points of weight, Chart 2A 12 points of return). So each chart's tolerance is three times the largest error on the bars whose values are known, such as the equilibrium weights, with a floor of 0.1 point. Chart 4 has no known bar, so it gets a fixed 0.005, which I set after seeing its Canada bar in commit 1. The file says so.
+
+The October notebook had computed most of the paper's examples and the whole backtest, and commit 1 showed me Chart 1B and Chart 4, so those tolerances and the backtest settings are marked as seen. New and blind: Appendix B items 6 and 7, solving the Appendix C coefficients from the constraints, the tolerance rule, a Sharpe-ratio test, a shrinkage covariance, a view size estimated from the view's own history and a check of how far the long-only constraint pulls the real portfolio away from the paper's "market plus views" shape. The backtest now runs to November 2026 instead of September.
