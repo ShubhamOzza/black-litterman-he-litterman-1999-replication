@@ -24,3 +24,15 @@ Before computing anything new I wrote every setting into config.yaml and committ
 The chart rule is the important one. A measured bar can only be held to the precision of the measurement, and that differs by chart (Chart 1A spans 225 points of weight, Chart 2A 12 points of return). So each chart's tolerance is three times the largest error on the bars whose values are known, such as the equilibrium weights, with a floor of 0.1 point. Chart 4 has no known bar, so it gets a fixed 0.005, which I set after seeing its Canada bar in commit 1. The file says so.
 
 The October notebook had computed most of the paper's examples and the whole backtest, and commit 1 showed me Chart 1B and Chart 4, so those tolerances and the backtest settings are marked as seen. New and blind: Appendix B items 6 and 7, solving the Appendix C coefficients from the constraints, the tolerance rule, a Sharpe-ratio test, a shrinkage covariance, a view size estimated from the view's own history and a check of how far the long-only constraint pulls the real portfolio away from the paper's "market plus views" shape. The backtest now runs to November 2026 instead of September.
+
+## 3. The package and its tests
+
+The October notebook did everything in one place. The code now lives in a package, src/hl99:
+
+- model.py has the maths, all of it as plain functions: the covariance from Tables 1 and 2, reverse optimisation, the posterior of Appendix B item 4, the view weights found by projection, by the item 5 formula and by the item 6 update, and the Appendix C portfolios. For the risk-and-budget and the risk-budget-and-beta cases I solve the coefficients from the constraints: the equality constraints leave a line of possible coefficients, the risk limit is a quadratic along that line, and I keep the root with the higher expected return. A numerical optimiser checks the answer.
+- replicate.py rebuilds every exhibit, compares it with the printed numbers and the measured bars, and decides the 18 registered claims.
+- data.py downloads the ETFs, the T-bill rate and the World Bank capitalisations; backtest.py is the walk-forward test with the Sharpe-ratio test, the Ledoit-Wolf covariance and the estimated view size; figures.py and run_all.py write the figures and reports/results.json.
+
+The tests check the maths (a view equal to what the model already implies changes nothing, τ cancels under the paper's confidence rule, the item 6 update equals the direct two-view answer, every constrained portfolio binds its constraints), the digitizer (known bars within half a point, and the committed values re-measured from the PDF when it is present), and the backtest (the momentum ranking skips the latest month, and changing returns after a month cannot change any earlier portfolio).
+
+One thing I had to get right in model.py: when the weights are optimised against Σ plus the posterior uncertainty M, the portfolio with no views is not the market but the market divided by 1 + τ. Measuring the view weights from the market instead gives a deviation that is not a combination of the views at all, and a misleading Chart 4 comparison.
